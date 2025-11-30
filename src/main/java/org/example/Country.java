@@ -10,20 +10,20 @@ public class Country {
      */
     public static class YearlyEconomicData {
         private int year; // Год
-        private double gdp; // ВВП
-        private double capital; // Капитал
-        private double laborResources; // Трудовые ресурсы (Численность населения * Годовая зарплата)
-        private double nonProductiveConsumption; // Объем непроизводственного потребления
-        private double export; // Экспорт
-        private double importValue; // Импорт
-        private double annualInflation; // Годовая инфляция
-        private double exchangeRateToUSD; // Кросс-курс национальной валюты к доллару USD
+        private Double gdp; // ВВП
+        private Double capital; // Капитал
+        private Double laborResources; // Трудовые ресурсы (Численность населения * Годовая зарплата)
+        private Double nonProductiveConsumption; // Объем непроизводственного потребления
+        private Double export; // Экспорт
+        private Double importValue; // Импорт
+        private Double annualInflation; // Годовая инфляция
+        private Double exchangeRateToUSD; // Кросс-курс национальной валюты к доллару USD
         
         // Конструктор
-        public YearlyEconomicData(int year, double gdp, double capital, 
-                                 double laborResources, double nonProductiveConsumption,
-                                 double export, double importValue, 
-                                 double annualInflation, double exchangeRateToUSD) {
+        public YearlyEconomicData(int year, Double gdp, Double capital, 
+                                 Double laborResources, Double nonProductiveConsumption,
+                                 Double export, Double importValue, 
+                                 Double annualInflation, Double exchangeRateToUSD) {
             this.year = year;
             this.gdp = gdp;
             this.capital = capital;
@@ -44,78 +44,85 @@ public class Country {
             this.year = year;
         }
         
-        public double getGdp() {
+        public Double getGdp() {
             return gdp;
         }
         
-        public void setGdp(double gdp) {
+        public void setGdp(Double gdp) {
             this.gdp = gdp;
         }
         
-        public double getCapital() {
+        public Double getCapital() {
             return capital;
         }
         
-        public void setCapital(double capital) {
+        public void setCapital(Double capital) {
             this.capital = capital;
         }
         
-        public double getLaborResources() {
+        public Double getLaborResources() {
             return laborResources;
         }
         
-        public void setLaborResources(double laborResources) {
+        public void setLaborResources(Double laborResources) {
             this.laborResources = laborResources;
         }
         
-        public double getNonProductiveConsumption() {
+        public Double getNonProductiveConsumption() {
             return nonProductiveConsumption;
         }
         
-        public void setNonProductiveConsumption(double nonProductiveConsumption) {
+        public void setNonProductiveConsumption(Double nonProductiveConsumption) {
             this.nonProductiveConsumption = nonProductiveConsumption;
         }
         
-        public double getExport() {
+        public Double getExport() {
             return export;
         }
         
-        public void setExport(double export) {
+        public void setExport(Double export) {
             this.export = export;
         }
         
-        public double getImportValue() {
+        public Double getImportValue() {
             return importValue;
         }
         
-        public void setImportValue(double importValue) {
+        public void setImportValue(Double importValue) {
             this.importValue = importValue;
         }
         
-        public double getAnnualInflation() {
+        public Double getAnnualInflation() {
             return annualInflation;
         }
         
-        public void setAnnualInflation(double annualInflation) {
+        public void setAnnualInflation(Double annualInflation) {
             this.annualInflation = annualInflation;
         }
         
-        public double getExchangeRateToUSD() {
+        public Double getExchangeRateToUSD() {
             return exchangeRateToUSD;
         }
         
-        public void setExchangeRateToUSD(double exchangeRateToUSD) {
+        public void setExchangeRateToUSD(Double exchangeRateToUSD) {
             this.exchangeRateToUSD = exchangeRateToUSD;
         }
         
         @Override
         public String toString() {
             return String.format(
-                "YearlyEconomicData{year=%d, gdp=%.2f, capital=%.2f, laborResources=%.2f, " +
-                "nonProductiveConsumption=%.2f, export=%.2f, import=%.2f, " +
-                "annualInflation=%.2f%%, exchangeRateToUSD=%.4f}",
-                year, gdp, capital, laborResources, nonProductiveConsumption,
-                export, importValue, annualInflation, exchangeRateToUSD
+                "YearlyEconomicData{year=%d, gdp=%s, capital=%s, laborResources=%s, " +
+                "nonProductiveConsumption=%s, export=%s, import=%s, " +
+                "annualInflation=%s%%, exchangeRateToUSD=%s}",
+                year, 
+                gdp != null ? String.format("%.2f", gdp) : "null",
+                capital != null ? String.format("%.2f", capital) : "null",
+                laborResources != null ? String.format("%.2f", laborResources) : "null",
+                nonProductiveConsumption != null ? String.format("%.2f", nonProductiveConsumption) : "null",
+                export != null ? String.format("%.2f", export) : "null",
+                importValue != null ? String.format("%.2f", importValue) : "null",
+                annualInflation != null ? String.format("%.2f", annualInflation) : "null",
+                exchangeRateToUSD != null ? String.format("%.4f", exchangeRateToUSD) : "null"
             );
         }
     }
